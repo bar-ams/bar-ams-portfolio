@@ -1,0 +1,36 @@
+---
+import Footer from "../components/Footer";
+import Header from "../components/Header";
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Bar Amsalem",
+	description = "Dark, glassy portfolio site for projects and GitHub links.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/logo.png" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<Header />
+		<main class="px-4 pb-16 pt-12 sm:px-6 lg:px-8">
+			<div class="mx-auto w-full max-w-7xl">
+				<slot />
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,12 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HomePage from "../react/pages/HomePage";
+import { site } from "../data/portfolio";
+import { getProjects } from "../lib/projects";
+
+const projects = await getProjects();
+---
+
+<Layout title={`${site.name} | Portfolio`} description={site.description}>
+	<HomePage projects={projects} />
+</Layout>
