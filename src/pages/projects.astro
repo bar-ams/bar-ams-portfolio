@@ -2,14 +2,13 @@
 import { content } from "../data/content";
 import Layout from "../layouts/Layout.astro";
 import ProjectsPage from "../react/pages/ProjectsPage";
-import { site } from "../data/portfolio";
 import { getProjects } from "../lib/projects";
 
 const projects = await getProjects();
 ---
 
 <Layout
-	title={`${site.name} | ${content.pages.projects.metadata.title}`}
+	title={`${content.site.name} | ${content.pages.projects.metadata.title}`}
 	description={content.pages.projects.metadata.description}
 >
 	<ProjectsPage projects={projects} />

@@ -1,6 +1,5 @@
 import ProjectCard from "../../components/ProjectCard";
 import { content } from "../../data/content";
-import { site } from "../../data/portfolio";
 import type { CmsProject } from "../../lib/projects";
 
 interface Props {
@@ -19,10 +18,10 @@ export default function ProjectsPage({ projects }: Props) {
 				</h1>
 				<p className="mt-4 max-w-3xl text-sm leading-8 text-slate-300 sm:text-base">{projectsContent.hero.description}</p>
 				<div className="mt-8 flex flex-wrap gap-3">
-					<a className="btn-primary" href={site.githubOrgUrl} target="_blank" rel="noreferrer">
+					<a className="btn-primary" href={content.site.githubOrgUrl} target="_blank" rel="noreferrer">
 						{projectsContent.hero.actions.browseGithubOrg}
 					</a>
-					<a className="btn-secondary" href={site.linkedinUrl} target="_blank" rel="noreferrer">
+					<a className="btn-secondary" href={content.site.linkedinUrl} target="_blank" rel="noreferrer">
 						{projectsContent.hero.actions.linkedin}
 					</a>
 					<a className="btn-secondary" href="/">

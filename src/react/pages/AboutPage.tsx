@@ -1,5 +1,4 @@
 import { content } from "../../data/content";
-import { site } from "../../data/portfolio";
 
 export default function AboutPage() {
 	const { about } = content.pages;
@@ -17,10 +16,10 @@ export default function AboutPage() {
 						<a className="btn-primary" href="/projects/">
 							{about.hero.actions.viewProjects}
 						</a>
-						<a className="btn-secondary" href={site.githubOrgUrl} target="_blank" rel="noreferrer">
+						<a className="btn-secondary" href={content.site.githubOrgUrl} target="_blank" rel="noreferrer">
 							{about.hero.actions.githubOrg}
 						</a>
-						<a className="btn-secondary" href={site.linkedinUrl} target="_blank" rel="noreferrer">
+						<a className="btn-secondary" href={content.site.linkedinUrl} target="_blank" rel="noreferrer">
 							{about.hero.actions.linkedin}
 						</a>
 					</div>
