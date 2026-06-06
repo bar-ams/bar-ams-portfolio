@@ -1,20 +1,24 @@
-import { site } from "../data/portfolio";
+import { content } from "../data/content";
 import Menu from "./Menu";
 
 const BrandLogo = () => (
   <a
     className="flex items-center gap-3 text-white"
     href="/"
-    aria-label={`${site.name} home`}
+    aria-label={content.components.header.brand.ariaLabel}
   >
     <img
       className="h-12 w-12 rounded-2xl ring-1 ring-white/500"
-      src={site.brandImage}
-      alt={site.name}
+      src={content.site.brandImage}
+      alt={content.site.name}
     />
     <p className="hidden sm:flex flex-col leading-6">
-      <span className="font-display text-base font-bold">{site.name}</span>
-      <span className="font-display text-base text-slate-500">Portfolio</span>
+      <span className="font-display text-base font-bold">
+        {content.site.name}
+      </span>
+      <span className="font-display text-base text-slate-500">
+        {content.components.header.brand.sectionLabel}
+      </span>
     </p>
   </a>
 );
@@ -23,11 +27,11 @@ const SocialIcons = () => (
   <div className="flex flex-wrap gap-3">
     <a
       className="btn-secondary"
-      href={site.linkedinUrl}
+      href={content.site.linkedinUrl}
       target="_blank"
       rel="noreferrer"
     >
-      LinkedIn
+      {content.components.header.socialLinks.linkedin}
     </a>
   </div>
 );

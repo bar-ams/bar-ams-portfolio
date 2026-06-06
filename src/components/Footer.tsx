@@ -1,5 +1,5 @@
-import { navLinks, site } from "../data/portfolio";
 import Menu from "./Menu";
+import { content } from "../data/content";
 
 export default function Footer() {
   return (
@@ -7,10 +7,10 @@ export default function Footer() {
       <div className="mx-auto grid w-full max-w-7xl gap-8 text-sm text-slate-300 lg:grid-cols-[1.2fr_0.8fr_1fr]">
         <div>
           <p className="font-display text-2xl font-semibold text-white">
-            {site.name}
+            {content.site.name}
           </p>
           <p className="mt-2 max-w-md leading-7 text-slate-400">
-            {site.tagline}
+            {content.site.tagline}
           </p>
         </div>
 

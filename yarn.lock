@@ -2433,7 +2433,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wix/essentials@npm:^1.0.6, @wix/essentials@npm:^1.0.7":
+"@wix/essentials@npm:^1.0.7, @wix/essentials@npm:^1.0.8":
   version: 1.0.8
   resolution: "@wix/essentials@npm:1.0.8"
   dependencies:
@@ -3259,7 +3259,7 @@ __metadata:
     "@wix/cloud-provider-fetch-adapter": "npm:^1.0.0"
     "@wix/dashboard": "npm:^1.3.36"
     "@wix/data": "npm:^1.0.466"
-    "@wix/essentials": "npm:^1.0.6"
+    "@wix/essentials": "npm:^1.0.8"
     "@wix/runtime-fetch-adapter": "npm:1.0.6"
     "@wix/sdk": "npm:^1.21.5"
     "@wix/sdk-context": "npm:0.0.1"

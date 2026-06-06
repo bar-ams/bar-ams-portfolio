@@ -1,4 +1,5 @@
 ---
+import { content } from "../data/content";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import "../styles/global.css";
@@ -9,8 +10,8 @@ interface Props {
 }
 
 const {
-	title = "Bar Amsalem",
-	description = "Dark, glassy portfolio site for projects and GitHub links.",
+	title = content.site.name,
+	description = content.site.layoutDescription,
 } = Astro.props;
 ---
 

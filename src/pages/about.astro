@@ -1,9 +1,12 @@
 ---
+import { content } from "../data/content";
 import Layout from "../layouts/Layout.astro";
 import AboutPage from "../react/pages/AboutPage";
-import { site } from "../data/portfolio";
 ---
 
-<Layout title={`${site.name} | About`} description="A short explanation of the portfolio structure, the visual direction, and how project management works.">
-	<AboutPage />
+<Layout
+  title={`${content.site.name} | ${content.pages.about.metadata.title}`}
+  description={content.pages.about.metadata.description}
+>
+  <AboutPage />
 </Layout>

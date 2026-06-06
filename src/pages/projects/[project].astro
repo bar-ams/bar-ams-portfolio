@@ -1,6 +1,6 @@
 ---
+import { content } from "../../data/content";
 import Layout from "../../layouts/Layout.astro";
-import { site } from "../../data/portfolio";
 import { getProjectById } from "../../lib/projects";
 
 export const prerender = false;
@@ -8,78 +8,117 @@ export const prerender = false;
 const { project: projectSlug } = Astro.params;
 const project = await getProjectById(projectSlug ?? "");
 if (!project) {
-	Astro.response.status = 404;
+  Astro.response.status = 404;
 }
 ---
 
 <Layout
-	title={project ? `${site.name} | ${project.name}` : `${site.name} | Project not found`}
-	description={project ? `${project.name} project detail page with summary and GitHub link.` : "Project not found."}
+  title={project
+    ? `${content.site.name} | ${project.name}`
+    : `${content.site.name} | ${content.pages.projectDetail.metadata.notFoundTitle}`}
+  description={project
+    ? `${project.name} ${content.pages.projectDetail.metadata.detailDescriptionSuffix}`
+    : content.pages.projectDetail.metadata.notFoundDescription}
 >
-	{project ? (
-		<>
-			<section class="panel p-6 sm:p-8 lg:p-10">
-				<p class="eyebrow">Project detail</p>
-				<h1 class="max-w-[12ch] text-5xl font-semibold leading-[0.95] text-white sm:text-6xl">{project.name}</h1>
-				<p class="mt-4 max-w-3xl text-sm leading-8 text-slate-300 sm:text-base">{project.description}</p>
+  {
+    project ? (
+      <>
+        <section class="panel p-6 sm:p-8 lg:p-10">
+          <p class="eyebrow">{content.pages.projectDetail.hero.eyebrow}</p>
+          <h1 class="max-w-[12ch] text-5xl font-semibold leading-[0.95] text-white sm:text-6xl">
+            {project.name}
+          </h1>
+          <p class="mt-4 max-w-3xl text-sm leading-8 text-slate-300 sm:text-base">
+            {project.description}
+          </p>
 
-				<div class="mt-8 flex flex-wrap gap-3">
-					<a
-						class="btn-primary"
-						href={project.githubLink}
-						target={project.githubLink.startsWith("http") ? "_blank" : undefined}
-						rel={project.githubLink.startsWith("http") ? "noreferrer" : undefined}
-					>
-						Open GitHub
-					</a>
-					<a class="btn-secondary" href="/projects/">
-						Back to projects
-					</a>
-				</div>
-			</section>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              class="btn-primary"
+              href={project.githubLink}
+              target={
+                project.githubLink.startsWith("http") ? "_blank" : undefined
+              }
+              rel={
+                project.githubLink.startsWith("http") ? "noreferrer" : undefined
+              }
+            >
+              {content.pages.projectDetail.hero.actions.openGithub}
+            </a>
+            <a class="btn-secondary" href="/projects/">
+              {content.pages.projectDetail.hero.actions.backToProjects}
+            </a>
+          </div>
+        </section>
 
-			<section class="mt-16 grid gap-6 lg:grid-cols-2">
-				<div class="panel p-6 sm:p-8">
-					<p class="section-kicker">Overview</p>
-					<h2 class="section-title">Project snapshot</h2>
-					<ul class="prose-list mt-6">
-						<li><strong>Name:</strong> {project.name}</li>
-						<li><strong>GitHub:</strong> {project.githubLink}</li>
-					</ul>
-				</div>
+        <section class="mt-16 grid gap-6 lg:grid-cols-2">
+          <div class="panel p-6 sm:p-8">
+            <p class="section-kicker">
+              {content.pages.projectDetail.overview.kicker}
+            </p>
+            <h2 class="section-title">
+              {content.pages.projectDetail.overview.title}
+            </h2>
+            <ul class="prose-list mt-6">
+              <li>
+                <strong>
+                  {content.pages.projectDetail.overview.fields.name}
+                </strong>{" "}
+                {project.name}
+              </li>
+              <li>
+                <strong>
+                  {content.pages.projectDetail.overview.fields.github}
+                </strong>{" "}
+                {project.githubLink}
+              </li>
+            </ul>
+          </div>
 
-				<div class="panel p-6 sm:p-8">
-					<p class="section-kicker">What it is</p>
-					<h2 class="section-title">About this entry</h2>
-					<p class="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
-						This page is wired to a specific item from the `pojects` CMS collection. You can expand
-						it later with richer case-study sections or more fields without changing the routing
-						model.
-					</p>
-					<p class="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
-						The list page and the item page now read from the same live source.
-					</p>
-				</div>
-			</section>
+          <div class="panel p-6 sm:p-8">
+            <p class="section-kicker">
+              {content.pages.projectDetail.aboutEntry.kicker}
+            </p>
+            <h2 class="section-title">
+              {content.pages.projectDetail.aboutEntry.title}
+            </h2>
+            <p class="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
+              {content.pages.projectDetail.aboutEntry.description}
+            </p>
+            <p class="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
+              {content.pages.projectDetail.aboutEntry.sourceNote}
+            </p>
+          </div>
+        </section>
 
-			{project.image?.url ? (
-				<section class="mt-16">
-					<div class="panel overflow-hidden p-3 sm:p-4">
-						<img class="max-h-[38rem] w-full rounded-[1.6rem] object-cover" src={project.image.url} alt={project.image.alt ?? project.name} loading="lazy" />
-					</div>
-				</section>
-			) : null}
-		</>
-	) : (
-		<section class="panel p-6 sm:p-8 lg:p-10">
-			<p class="eyebrow">Project detail</p>
-			<h1 class="text-5xl font-semibold leading-[0.95] text-white sm:text-6xl">Project not found</h1>
-			<p class="mt-4 max-w-3xl text-sm leading-8 text-slate-300 sm:text-base">The item id in the URL does not match any entry in the CMS collection.</p>
-			<div class="mt-8 flex flex-wrap gap-3">
-				<a class="btn-primary" href="/projects/">
-					Back to projects
-				</a>
-			</div>
-		</section>
-	)}
+        {project.image?.url ? (
+          <section class="mt-16">
+            <div class="panel overflow-hidden p-3 sm:p-4">
+              <img
+                class="max-h-[38rem] w-full rounded-[1.6rem] object-cover"
+                src={project.image.url}
+                alt={project.image.alt ?? project.name}
+                loading="lazy"
+              />
+            </div>
+          </section>
+        ) : null}
+      </>
+    ) : (
+      <section class="panel p-6 sm:p-8 lg:p-10">
+        <p class="eyebrow">{content.pages.projectDetail.hero.eyebrow}</p>
+        <h1 class="text-5xl font-semibold leading-[0.95] text-white sm:text-6xl">
+          {content.pages.projectDetail.notFound.title}
+        </h1>
+        <p class="mt-4 max-w-3xl text-sm leading-8 text-slate-300 sm:text-base">
+          {content.pages.projectDetail.notFound.description}
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn-primary" href="/projects/">
+            {content.pages.projectDetail.notFound.action}
+          </a>
+        </div>
+      </section>
+    )
+  }
 </Layout>

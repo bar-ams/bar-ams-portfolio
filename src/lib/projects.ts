@@ -16,6 +16,7 @@ export type CmsProject = {
 	description: string;
 	image?: CmsProjectImage;
 	githubLink: string;
+	status: "live" | "archived" | "planned" | "wip";
 };
 
 function logPrefix(action: string): string {
@@ -26,7 +27,7 @@ export async function getProjects(): Promise<CmsProject[]> {
 	try {
 		const elevatedQuery = auth.elevate(items.query);
 		const { items: results } = await elevatedQuery(PROJECTS_COLLECTION_ID)
-			.descending("_createdDate")
+			.descending("_updatedDate")
 			.find();
 
 		return results as CmsProject[];
