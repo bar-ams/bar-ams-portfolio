@@ -1,18 +1,66 @@
 # Bar Ams Portfolio
 
-Dark, glassy portfolio site built with Wix Headless + Astro.
+Portfolio site built with Wix + Astro + React and styled with Tailwind CSS.
 
-## What to edit
+## Stack
 
-- Update project cards in `src/data/portfolio.ts`.
-- Swap in real repo URLs when your GitHub repos are ready.
-- Keep the global visual system in `src/styles/global.css`.
+- Astro for routing and page composition
+- React for page and UI components
+- Tailwind CSS for styling
+- Wix integrations for local development, build, and project data access
+
+## Project structure
+
+- `src/pages/`
+  Astro route entrypoints
+- `src/react/pages/`
+  React page content for home, about, and projects
+- `src/components/`
+  Shared UI pieces like header, footer, menu, and project cards
+- `src/layouts/`
+  Shared Astro layout wrapper
+- `src/lib/projects.ts`
+  Project data fetching and shaping
+- `src/data/portfolio.ts`
+  Site metadata, navigation links, and static copy blocks
+- `src/styles/global.css`
+  Tailwind layers plus shared component classes
 
 ## Local development
 
-- `npm run dev`
-- `npm run build`
+Install dependencies:
 
-## GitHub org
+```bash
+yarn
+```
 
-Projects can link back to [bar-ams repositories](https://github.com/orgs/bar-ams/repositories).
+Start the local dev server:
+
+```bash
+yarn dev
+```
+
+Build the project:
+
+```bash
+yarn build
+```
+
+Preview the build:
+
+```bash
+yarn preview
+```
+
+## Common edits
+
+- Update site metadata and shared links in `src/data/portfolio.ts`
+- Adjust page copy and layout in `src/react/pages/`
+- Update shared UI in `src/components/`
+- Tweak styling tokens and reusable classes in `src/styles/global.css`
+- Modify project fetching behavior in `src/lib/projects.ts`
+
+## Notes
+
+- Local secrets belong in `.env.local` and should not be committed
+- The repo is set up to use Yarn as the package manager
